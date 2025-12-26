@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Les langues sémitiques | Arabz Rootz</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="CSS/arabzrootz.css" rel="stylesheet" />
+
+  <style>
+    :root{
+      --panel:#003300;
+      --ink:cornsilk;
+      --line:rgba(255,248,220,.18);
+      --shadow:0 18px 40px rgba(0,0,0,.25);
+    }
+
+    .hero-card{
+      background: var(--panel);
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 2.5rem;
+    }
+
+    .img-frame{
+      background:#ffffff;
+      padding:12px;
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,.18);
+      display:inline-block;
+      max-width:100%;
+      transform: translateX(18px);
+    }
+
+    .img-wide{
+      width:100%;
+      height:auto;
+      max-height:420px;
+      object-fit:contain;
+      border-radius:12px;
+      display:block;
+    }
+
+    .small-muted{
+      color:rgba(255,248,220,.7);
+      font-size:.9rem;
+    }
+
+    @media (max-width: 991px){
+      .img-frame{ transform:none; }
+      .img-wide{ max-height:260px; }
+      .hero-card{ padding:1.5rem; }
+    }
+  </style>
+</head>
+
+<body class="corps">
+
+<header class="py-3">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+      <h4 class="titre m-0"><em>مرحبًا Bienvenue !</em></h4>
+      <a href="arabzrootz1.html" class="text-decoration-none">
+        <img src="images/arabzrootz.png" alt="Logo Arabz Rootz" class="logo-img" />
+      </a>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark mt-3">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="arabzrootz1.html">Arabz Rootz</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="arabzrootz1.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="lemondearabe.html">Le monde arabe</a></li>
+          <li class="nav-item"><a class="nav-link" href="lesdialectesarabes.html">Les dialectes arabes</a></li>
+          <li class="nav-item"><a class="nav-link" href="lesdialectesperipheriques.html">Dialectes périphériques</a></li>
+          <li class="nav-item"><a class="nav-link" href="lalanguearabestandard.html">La langue arabe standard</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="leslanguessemitiques.html">Les langues sémitiques</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container py-5">
+
+  <header class="text-center mb-5">
+    <h1 class="header-2 mb-2">Les langues sémitiques</h1>
+    <h2 class="header-2 h4">اللغات السامية</h2>
+  </header>
+
+  <section class="hero-card">
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6 text-center">
+        <div class="img-frame">
+          <img
+            src="images/Arbre_des_langues_sémitiques2.png"
+            class="img-wide"
+            alt="Arbre des langues sémitiques"
+          />
+        </div>
+        <p class="small-muted mt-2">
+          Figure — Arbre généalogique simplifié des langues sémitiques
+        </p>
+      </div>
+
+      <div class="col-lg-6">
+        <p class="card-text-2">
+          Les langues sémitiques constituent une grande famille linguistique regroupant notamment
+          l’arabe et ses dialectes, l’hébreu, l’araméen, l’akkadien, le phénicien, l’ougaritique,
+          l’amharique et d’autres langues anciennes ou modernes.
+          <br><br>
+          Dès le XVIII<sup>e</sup> siècle, le philologue allemand A. L. von Schlözer proposa de les
+          regrouper sous l’appellation « sémitique », en référence à Sem, fils de Noé.
+          Bien avant lui, Ibn Ḥazm al-Andalusī avait déjà avancé l’idée d’une parenté génétique entre
+          l’arabe, l’hébreu et le syriaque.
+          <br><br>
+          Un trait central de ces langues est leur morphologie fondée sur des racines,
+          le plus souvent trilitères, exprimant une notion abstraite.
+          Les mots sont construits par l’application de schèmes vocaliques sur ces racines.
+          <br><br>
+          Enfin, les langues sémitiques sont généralement notées à l’aide d’un <strong>abjad</strong>,
+          un système d’écriture où les consonnes sont privilégiées et où les voyelles sont
+          partiellement ou facultativement indiquées.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer py-4">
+  Abonne-toi à Arabz Rootz <a href="https://www.instagram.com/arabzrootz">sur Instagram</a>
+  <p class="mb-0">&copy; 2024 Arabz Rootz. Tous droits réservés.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

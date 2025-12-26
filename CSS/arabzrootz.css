@@ -1,0 +1,175 @@
+.corps {
+  background-color: rgb(5, 49, 5);
+  color: cornsilk;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+
+.introduction {
+  text-align: center;
+  color: cornsilk;
+}
+
+.titre {
+  text-align: right;
+  color: cornsilk;
+}
+
+.logo-img {
+  width: 90px;
+  height: auto;
+  display: block;
+}
+
+.navbar {
+  background-color: green; 
+}
+
+.navbar .nav-link {
+  color: cornsilk;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.navbar .nav-link.active {
+  font-weight: 700;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.article {
+  color: cornsilk;
+  background-color: green;
+  text-align: center;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 16px;
+}
+
+.card-header {
+  color: darkgreen;
+  text-align: center;
+}
+
+.card-text,
+.card-title {
+  color: darkgreen;
+}
+
+.card-text-2,
+.card-title-2 {
+  color: cornsilk;
+  text-align: center;
+}
+
+.card-img {
+  width: 10%;
+  height: auto;
+}
+
+.card-img-top {
+  width: 100%;
+  height: auto;
+}
+
+.card-img-top-2,
+.card-img-bottom-2 {
+  width: 40%;
+  height: auto;
+  align-items: center;
+}
+
+/* Headers */
+.header {
+  color: darkgreen;
+  text-align: center;
+}
+
+.header-2 {
+  color: cornsilk;
+  text-align: center;
+}
+
+.carte {
+  position: fixed;
+  width: 130px;
+  height: auto;
+}
+
+.externe {
+  color: cornsilk;
+  text-align: center;
+  padding: 20px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 20px;
+}
+
+p {
+  text-align: justify;
+}
+
+.card-text-2 {
+  text-align: justify;
+}
+
+.carousel-img {
+  height: 420px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  color: cornsilk;
+}
+
+.footer a {
+  color: cornsilk;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer a:hover,
+.footer a:focus {
+  color: #fff;
+}
+
+header{
+  border-bottom: 1px solid rgba(255, 248, 220, 0.25);
+}
+
+@media (max-width: 576px) {
+  .carousel-img {
+    height: 260px;
+  }
+
+  .logo-img {
+    width: 70px;
+  }
+
+  .titre {
+    font-size: 1.1rem;
+  }
+}

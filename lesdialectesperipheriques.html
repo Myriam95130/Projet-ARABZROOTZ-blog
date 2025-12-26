@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dialectes arabes périphériques | Arabz Rootz</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="CSS/arabzrootz.css" rel="stylesheet" />
+
+  <style>
+    :root{
+      --ink: cornsilk;
+      --panel: #003300;
+      --panelGlass: rgba(0, 51, 0, .58);
+      --line: rgba(255,248,220,.16);
+      --line2: rgba(255,248,220,.26);
+      --shadow: 0 18px 40px rgba(0,0,0,.26);
+      --shadow2: 0 10px 26px rgba(0,0,0,.18);
+      --r: 24px;
+      --r2: 18px;
+    }
+
+    .wow-bg{
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,248,220,.10), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(255,248,220,.08), transparent 38%),
+        radial-gradient(circle at 70% 90%, rgba(255,248,220,.06), transparent 45%),
+        linear-gradient(120deg, rgba(0,0,0,.35), rgba(0,0,0,.05));
+      filter: saturate(1.05) contrast(1.05);
+    }
+    .wow-bg::before, .wow-bg::after{
+      content:"";
+      position:absolute;
+      width: 55vmax; height: 55vmax; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,248,220,.14), transparent 60%);
+      filter: blur(18px);
+      opacity: .65;
+      animation: floaty 14s ease-in-out infinite;
+      pointer-events:none;
+    }
+    .wow-bg::before{ left:-15vmax; top:-20vmax; }
+    .wow-bg::after{ right:-18vmax; bottom:-22vmax; animation-duration: 18s; opacity: .5; }
+    @keyframes floaty{
+      0%,100%{ transform: translate(0,0) scale(1); }
+      50%{ transform: translate(4vmax, 3vmax) scale(1.06); }
+    }
+
+    .hero{
+      position: relative;
+      border-radius: var(--r);
+      overflow: hidden;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+    .hero-bg{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.10)),
+        radial-gradient(circle at 18% 22%, rgba(255,248,220,.18), transparent 45%),
+        radial-gradient(circle at 78% 30%, rgba(255,248,220,.12), transparent 48%);
+      z-index: 0;
+    }
+    .hero-content{ position: relative; z-index: 1; }
+
+    .pill{
+      display:inline-flex; gap:.5rem; align-items:center;
+      padding:.38rem .75rem; border-radius: 999px;
+      background: rgba(255,248,220,.10);
+      border: 1px solid var(--line2);
+      color: rgba(255,248,220,.95);
+      font-size: .92rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      user-select: none;
+    }
+
+    .glass{
+      background: var(--panelGlass);
+      border: 1px solid var(--line);
+      border-radius: var(--r2);
+      box-shadow: var(--shadow2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .search-wrap{
+      display:flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search{
+      flex: 1 1 260px;
+      display:flex;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(0, 51, 0, .55);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow2);
+    }
+    .search input{
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+    .search input::placeholder{ color: rgba(255,248,220,.7); }
+    .small-muted{ color: rgba(255,248,220,.72); font-size: .92rem; }
+
+    .chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top: 12px; }
+    .chip{
+      cursor:pointer;
+      padding:.3rem .7rem;
+      border-radius:999px;
+      border:1px solid rgba(255,248,220,.22);
+      background: rgba(255,248,220,.08);
+      color: rgba(255,248,220,.9);
+      font-size:.88rem;
+      user-select:none;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .chip:hover{ transform: translateY(-1px); border-color: rgba(255,248,220,.35); }
+    .chip.is-active{
+      background: rgba(255,248,220,.16);
+      border-color: rgba(255,248,220,.42);
+    }
+
+    .divider{ height:1px; background: rgba(255,248,220,.18); margin: 28px 0; }
+
+    .dialect-card{
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--r2);
+      box-shadow: var(--shadow2);
+      overflow: hidden;
+      position: relative;
+      height: 100%;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      transform: translateZ(0);
+      cursor: pointer;
+    }
+    .dialect-card::before{
+      content:"";
+      position:absolute;
+      inset: -80px;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%),
+        rgba(255,248,220,.18), transparent 45%);
+      opacity: 0;
+      transition: opacity .18s ease;
+      pointer-events:none;
+    }
+    .dialect-card:hover::before{ opacity: 1; }
+    .dialect-card:hover{
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: rgba(255,248,220,.28);
+    }
+
+    .dialect-img{
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.03) contrast(1.03);
+    }
+
+    .badge-soft{
+      display:inline-flex;
+      align-items:center;
+      gap: .4rem;
+      padding: .25rem .6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,248,220,.22);
+      background: rgba(255,248,220,.08);
+      color: rgba(255,248,220,.90);
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+
+    .tag-row{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tag{
+      padding: .18rem .55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,248,220,.22);
+      background: rgba(255,248,220,.08);
+      color: rgba(255,248,220,.85);
+      font-size: .82rem;
+      line-height: 1.4;
+    }
+
+    .reveal{ opacity:0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.is-visible{ opacity:1; transform: translateY(0); }
+
+    .is-hidden{ display:none !important; }
+
+    .to-top{
+      position: fixed; right: 18px; bottom: 18px;
+      width: 48px; height: 48px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,248,220,.22);
+      background: rgba(0, 51, 0, .70);
+      color: rgba(255,248,220,.95);
+      box-shadow: var(--shadow2);
+      display:grid; place-items:center;
+      cursor:pointer;
+      opacity:0; transform: translateY(6px);
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      z-index: 10;
+    }
+    .to-top.is-visible{ opacity:1; transform: translateY(0); pointer-events:auto; }
+
+    .modal-content{
+      background: rgba(0, 51, 0, .92);
+      border: 1px solid rgba(255,248,220,.18);
+      color: var(--ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .btn-close{ filter: invert(1); opacity: .85; }
+    .modal-img{
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255,248,220,.16);
+    }
+
+    @media (max-width: 576px){
+      .hero{ border-radius: 18px; }
+      .dialect-img{ height: 180px; }
+      .modal-img{ height: 190px; }
+      .to-top{ right: 14px; bottom: 14px; }
+    }
+  </style>
+</head>
+
+<body class="corps">
+  <div class="wow-bg" aria-hidden="true"></div>
+
+  <header class="py-3">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+      <h4 class="titre m-0"><em>مرحبًا Bienvenue !</em></h4>
+      <a href="arabzrootz1.html" class="text-decoration-none">
+        <img src="images/arabzrootz.png" alt="Logo Arabz Rootz" class="logo-img" />
+      </a>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark mt-3">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="arabzrootz1.html">Arabz Rootz</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="arabzrootz1.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="lemondearabe.html">Le monde arabe</a></li>
+          <li class="nav-item"><a class="nav-link" href="lesdialectesarabes.html">Les dialectes arabes</a></li>
+          <li class="nav-item"><a class="nav-link" href="lesdialectesperipheriques.html">Dialectes périphériques</a></li>
+          <li class="nav-item"><a class="nav-link" href="lalanguearabestandard.html">La langue arabe standard</a></li>
+          <li class="nav-item"><a class="nav-link" href="leslanguessemitiques.html">Les langues sémitiques</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+  <main class="container py-4">
+
+    <section class="hero mb-4 reveal">
+      <div class="hero-bg" aria-hidden="true"></div>
+
+      <div class="hero-content p-4 p-md-5">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="pill">🧭 Diasporas</span>
+          <span class="pill">🗺️ Îles & frontières</span>
+          <span class="pill">🧬 Variétés rares</span>
+          <span class="pill">📜 Histoire</span>
+        </div>
+
+        <div class="glass p-3 p-md-4">
+          <h1 class="header-2 mb-1">Dialectes arabes périphériques</h1>
+          <h2 class="header-2 h4 mb-3">لهجات عربية خارج المركز</h2>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+  <a class="btn btn-light" href="lesdialectesarabes.html">← Retour aux dialectes arabes</a>
+  <a class="btn btn-outline-light" href="arabzrootz1.html">Accueil</a>
+</div>
+
+
+          <p class="card-text-2 mb-3">
+            Des variétés issues de migrations, de conquêtes ou d’implantations historiques (Andalous, Sicile, Chypre, Anatolie, Asie centrale…).
+          </p>
+
+          <div class="search-wrap">
+            <div class="search" role="search" aria-label="Rechercher un dialecte externe">
+              <span aria-hidden="true">🔎</span>
+              <input id="q" type="search" placeholder="Rechercher: ex. “Chypre”, “Sicile”, “Anatolie”…">
+            </div>
+            <button id="clear" class="btn btn-outline-light" type="button">Effacer</button>
+          </div>
+
+          <div class="chip-row" aria-label="Filtres rapides">
+            <span class="chip" data-chip="all">Tout</span>
+            <span class="chip" data-chip="maghreb">Maghreb</span>
+            <span class="chip" data-chip="sicile">Sicile / Malte</span>
+            <span class="chip" data-chip="chypre">Chypre</span>
+            <span class="chip" data-chip="turquie">Turquie</span>
+            <span class="chip" data-chip="asie">Asie centrale</span>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 mt-3">
+            <div class="small-muted" id="hint" aria-live="polite"></div>
+            <div class="small-muted ms-auto" id="count" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="row g-3" id="grid">
+
+        <div class="col-12 col-md-6 col-lg-4"
+             data-key="maghreb"
+             data-text="Les dialectes andalous Andalousie musulmane Maghreb La conquête musulmane du Maghreb">
+          <article class="dialect-card js-spotlight" data-bs-toggle="modal" data-bs-target="#m1">
+            <img class="dialect-img" src="images/alandalus.jpeg" alt="Les dialectes andalous">
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="header-2 h5 mb-0">Les dialectes andalous</h3>
+                <span class="badge-soft">🧭 Andalousie, Maghreb</span>
+              </div>
+              <p class="card-text-2 mb-0">Andalousie musulmane, Maghreb</p>
+              <div class="tag-row">
+                <span class="tag">Andalousie</span><span class="tag">Maghreb</span><span class="tag">Histoire</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4"
+             data-key="sicile"
+             data-text="Le dialecte siculo-arabe Sicile Malte Aghlabides Malte">
+          <article class="dialect-card js-spotlight" data-bs-toggle="modal" data-bs-target="#m2">
+            <img class="dialect-img" src="images/sichila.png" alt="Le dialecte siculo-arabe">
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="header-2 h5 mb-0">Le dialecte siculo-arabe</h3>
+                <span class="badge-soft">🧭 Sicile, Malte</span>
+              </div>
+              <p class="card-text-2 mb-0">Sicile, Malte</p>
+              <div class="tag-row">
+                <span class="tag">Sicile</span><span class="tag">Malte</span><span class="tag">Contact</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4"
+             data-key="chypre"
+             data-text="Le dialecte arabo-chypriote Chypre grec vocabulaire Newton">
+          <article class="dialect-card js-spotlight" data-bs-toggle="modal" data-bs-target="#m3">
+            <img class="dialect-img" src="images/chypre-mapS1.gif" alt="Le dialecte arabo-chypriote">
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="header-2 h5 mb-0">Le dialecte arabo-chypriote</h3>
+                <span class="badge-soft">🧭 Chypre</span>
+              </div>
+              <p class="card-text-2 mb-0">Chypre</p>
+              <div class="tag-row">
+                <span class="tag">Chypre</span><span class="tag">Minoritaire</span><span class="tag">Contact grec</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4"
+             data-key="turquie"
+             data-text="Le dialecte arabes anatoliens Sud-Est de la Turquie mésopotamien irakien">
+          <article class="dialect-card js-spotlight" data-bs-toggle="modal" data-bs-target="#m4">
+            <img class="dialect-img" src="images/anatoliesudest.png" alt="Les dialectes arabes anatoliens">
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="header-2 h5 mb-0">Les dialectes arabes anatoliens</h3>
+                <span class="badge-soft">🧭 Turquie (SE)</span>
+              </div>
+              <p class="card-text-2 mb-0">Sud-Est de la Turquie</p>
+              <div class="tag-row">
+                <span class="tag">Turquie</span><span class="tag">Anatolie</span><span class="tag">Mésopotamie</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4"
+             data-key="asie"
+             data-text="Les dialectes arabes d'Asie Centrale Ouzbékistan Afghanistan Iran Tadjikistan">
+          <article class="dialect-card js-spotlight" data-bs-toggle="modal" data-bs-target="#m5">
+            <img class="dialect-img" src="images/Asie-centrale-map4.png" alt="Les dialectes arabes d'Asie Centrale">
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="header-2 h5 mb-0">Dialectes d’Asie Centrale</h3>
+                <span class="badge-soft">🧭 Asie centrale</span>
+              </div>
+              <p class="card-text-2 mb-0">Ouzbékistan, Afghanistan, Iran, Tadjikistan</p>
+              <div class="tag-row">
+                <span class="tag">Ouzbékistan</span><span class="tag">Afghanistan</span><span class="tag">Tadjikistan</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <div id="emptyState" class="dialect-card p-4 mt-3 is-hidden" role="status" aria-live="polite">
+        <h3 class="header-2 h5 mb-2">Aucun résultat</h3>
+        <p class="card-text-2 mb-0">Essaie “Chypre”, “Sicile”, “Turquie”… ou clique un filtre.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="dialect-card p-4 p-md-5 reveal">
+      <h2 class="header-2 h4 mb-2">Pourquoi “périphériques” ?</h2>
+      <p class="card-text-2 mb-0">
+        Parce qu’ils se sont développés hors des grands centres actuels de l’arabe, souvent en contexte de contact (grec, latin, turc…),
+        et parfois avec des trajectoires de standardisation ou d’extinction.
+      </p>
+    </section>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="Remonter en haut">↑</button>
+
+  <footer class="footer py-4">
+    Abonne-toi à Arabz Rootz <a href="https://www.instagram.com/arabzrootz">sur Instagram</a>
+    <p class="mb-0">&copy; 2024 Arabz Rootz. Tous droits réservés.</p>
+  </footer>
+
+  <div class="modal fade" id="m1" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Les dialectes andalous</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <img class="modal-img mb-3" src="images/alandalus.jpeg" alt="Les dialectes andalous">
+          <div class="small-muted mb-2">Région: Andalousie musulmane, Maghreb</div>
+          <p class="card-text-2 mb-0">
+            La conquête musulmane du Maghreb débutera en 50...ialectes maghrébins, notamment dans la ville de Fès au Maroc.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="m2" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Le dialecte siculo-arabe</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <img class="modal-img mb-3" src="images/sichila.png" alt="Le dialecte siculo-arabe">
+          <div class="small-muted mb-2">Région: Sicile, Malte</div>
+          <p class="card-text-2 mb-0">
+            Les Aghlabides débuteront la conquête de la S...verra attribuer un alphabet ainsi qu'une grammaire officiels.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="m3" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Le dialecte arabo-chypriote</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <img class="modal-img mb-3" src="images/chypre-mapS1.gif" alt="Le dialecte arabo-chypriote">
+          <div class="small-muted mb-2">Région: Chypre</div>
+          <p class="card-text-2 mb-0">
+            De forts mouvements arabes ont eu lieu à Chyp...ales. Le grec occuperait environ 38% du vocabulaire (Newton).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="m4" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Les dialectes arabes anatoliens</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <img class="modal-img mb-3" src="images/anatoliesudest.png" alt="Les dialectes arabes anatoliens">
+          <div class="small-muted mb-2">Région: Sud-Est de la Turquie</div>
+          <p class="card-text-2 mb-0">
+            Les dialectes arabes anatoliens constituent u...rabes mésopotamiens aux côtés des dialectes arabes irakiens..
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="m5" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Dialectes arabes d’Asie Centrale</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <img class="modal-img mb-3" src="images/Asie-centrale-map4.png" alt="Dialectes arabes d’Asie Centrale">
+          <div class="small-muted mb-2">Région: Ouzbékistan, Afghanistan, Iran, Tadjikistan</div>
+          <p class="card-text-2 mb-0">
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function(){
+      const q = document.getElementById("q");
+      const clear = document.getElementById("clear");
+      const chips = Array.from(document.querySelectorAll(".chip"));
+      const items = Array.from(document.querySelectorAll("#grid > [data-key]"));
+      const emptyState = document.getElementById("emptyState");
+      const hint = document.getElementById("hint");
+      const count = document.getElementById("count");
+      const toTop = document.getElementById("toTop");
+
+      function normalize(s){
+        return (s || "")
+          .toString()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function apply(){
+        const query = normalize(q.value).trim();
+        const active = chips.find(c => c.classList.contains("is-active"));
+        const chipVal = active ? active.getAttribute("data-chip") : "all";
+
+        let shown = 0;
+        items.forEach(it => {
+          const key = it.getAttribute("data-key");
+          const text = normalize(it.getAttribute("data-text"));
+          const matchChip = (chipVal === "all") || (key === chipVal);
+          const matchQuery = !query || text.includes(query);
+          const ok = matchChip && matchQuery;
+          it.classList.toggle("is-hidden", !ok);
+          if (ok) shown++;
+        });
+
+        emptyState.classList.toggle("is-hidden", shown !== 0);
+        count.textContent = shown + " résultat(s) sur " + items.length;
+
+        if (!q.value.trim() && chipVal === "all") hint.textContent = "Astuce: tape un lieu (Chypre, Sicile…) ou clique un filtre.";
+        else hint.textContent = "Filtre actif: " + (chipVal === "all" ? "aucun" : chipVal) + ".";
+      }
+
+      chips.forEach(chip => {
+        chip.addEventListener("click", () => {
+          const v = chip.getAttribute("data-chip");
+          const already = chip.classList.contains("is-active");
+          chips.forEach(c => c.classList.remove("is-active"));
+          if (!already && v && v !== "all") chip.classList.add("is-active");
+          apply();
+        });
+      });
+
+      q.addEventListener("input", apply);
+      clear.addEventListener("click", () => { q.value = ""; apply(); q.focus(); });
+
+      document.querySelectorAll(".js-spotlight").forEach(card => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 100;
+          const y = ((e.clientY - r.top) / r.height) * 100;
+          card.style.setProperty("--mx", x + "%");
+          card.style.setProperty("--my", y + "%");
+        });
+      });
+
+      const revealEls = Array.from(document.querySelectorAll(".reveal"));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("is-visible"); });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => io.observe(el));
+
+      function onScroll(){ toTop.classList.toggle("is-visible", window.scrollY > 500); }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      chips.find(c => c.getAttribute("data-chip") === "all")?.classList.add("is-active");
+      apply();
+    })();
+  </script>
+</body>
+</html>

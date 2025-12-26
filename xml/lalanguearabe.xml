@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="lalanguearabe.xsl"?>
+<langues>
+  <langue>
+    <titrefrancais>Arabe pré-islamique</titrefrancais>
+    <titrearabe>اللغة العربية قبل الاسلام</titrearabe>
+    <image>images/languearabepreislamique.png</image>
+    <description>La langue arabe pré-islamique est une langue archaïque qui était parlée avant l’avènement de l’Islam. Il s’agissait d’une forme de koinè par lequel les arabes élaboraient et récitaient des poésies. Nous retrouvons cette forme de l’arabe dans le patrimoine arabe pré-islamique, notamment dans la poésie telles que les muaallaqat (les suspendues) pour ne citer qu’un exemple. C’est également une forme de l’arabe assez proche de l’arabe coranique.</description>
+  </langue>
+  <langue>
+    <titrefrancais>La langue arabe classique</titrefrancais>
+    <titrearabe>اللغة العربية الكلاسكية</titrearabe>
+    <image>images/languearabeclassique.png</image>
+    <description>L'arabe classique désigne une forme linguistique dont la grammaire a été établie entre le VIII ème et X ème siècle. Il s'agit également de la langue administrative des anciens empires musulmans. L'arabe classique, aussi dit "arabe médiéval" ou "arabe coranique" n'est plus qu'une langue archaïque, avec ses œuvres classiques et son livre sacré.</description>
+  </langue>
+  <langue>
+    <titrefrancais>La langue arabe moderne</titrefrancais>
+    <titrearabe>اللغة العربية الحديثة</titrearabe>
+    <image>images/languearabemoderne.jpg</image>
+    <description>L'arabe moderne, aussi dit "arabe moderne standard" désigne en français la langue moderne. En d'autres termes, la langue arabe simplifiée et occidentalisée au niveau de la syntaxe. Il est important de recontextualiser en rappelant la politique de réforme linguistique qui a été menée au temps de la Nahda. C'est à cette époque que la langue arabe s'est vue adopter une syntaxe occidentale. C'est également à cette époque que de nombreux nouveaux mots ont été introduits dans la langue afin de rattraper l'Occident dans les domaines scientifiques et littéraires. Il a alors fallu simplifier la langue et inventer des milliers de nouveaux mots afin de rattraper l'énorme retard qu'avat la langue arabe par rapport à l'Occident et ses sciences.</description>
+  </langue>
+  <langue>
+    <titrefrancais>La langue arabe standard</titrefrancais>
+    <titrearabe>اللغة العربية الفصحى</titrearabe>
+    <image>images/languearabestandard.jpg</image>
+    <description>La langue arabe standard peut à la fois désigner la langue arabe moderne, l'arabe littéraire ou encore l'arabe littéral. Ces appellations commutent et ne désignent pas des langues différentes mais bien une forme précise de la langue arabe. Par exemple, la dénomination "arabe littéral" est une appellation académique tandis que la langue arabe dite "littéraire" peut désigner à la fois l'arabe classique et l'arabe moderne en fonction des contextes d'emploi. l'adjectif "littéraire" ici ne sert qu'à désigner une langue qui répond aux exigences esthétiques de la littérature. Cette dénomination permet aussi de mettre en valeur le caractère soutenu et élitiste de cette langue, qui s'emploie dans les situations les plus formelles. Pour parler de la langue arabe dans son état linguistique actuel, telle qu'enseignée dans les instituts, universités et écoles, on ne parlera pas d'arabe classique mais bien d'arabe moderne, standard, littéral ou littéraire. En arabe on appelle la langue arabe "اللغة العربية الفصحى" [al-lugha al-arabia al-fusha] qui signifie littéralement "la langue arabe clare", "juste", "correcte". Une langue dite "فصحى" [fusha] est une langue standardisée et scientifique, dotée d'une littérature ainsi que d'institutions chargées de la réguler.</description>
+  </langue>
+</langues>

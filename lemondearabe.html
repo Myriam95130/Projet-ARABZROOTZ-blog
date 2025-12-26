@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Le monde arabe | Arabz Rootz</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="CSS/arabzrootz.css" rel="stylesheet" />
+
+  <style>
+    .hero{
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 320px;
+      background: #003300;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .hero-bg{
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(90deg, rgba(0,0,0,.65), rgba(0,0,0,.15)),
+        url("images/carte-amazighs-arabes.jpeg");
+      background-size: cover;
+      background-position: center;
+      filter: saturate(1.05) contrast(1.05);
+    }
+    .hero-content{ position: relative; z-index: 1; }
+    .pill{
+      display:inline-flex; gap:.5rem; align-items:center;
+      padding:.35rem .7rem; border-radius: 999px;
+      background: rgba(255,248,220,.12);
+      border: 1px solid rgba(255,248,220,.22);
+      color: rgba(255,248,220,.95);
+      font-size: .9rem;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .glass{
+      background: rgba(0, 51, 0, .55);
+      border: 1px solid rgba(255,248,220,.18);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .modern-card{
+      background: #003300;
+      border: 1px solid rgba(255,248,220,.15);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    }
+    .modern-card .small-muted{ color: rgba(255,248,220,.75); }
+    .img-soft{
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.22);
+    }
+    .divider{
+      height:1px;
+      background: rgba(255,248,220,.18);
+      margin: 28px 0;
+    }
+    .timeline{
+      border-left: 2px solid rgba(255,248,220,.22);
+      padding-left: 16px;
+    }
+    .timeline .t-item{
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .timeline .t-item::before{
+      content:"";
+      position:absolute;
+      left:-23px; top: 6px;
+      width:10px; height:10px;
+      border-radius: 50%;
+      background: rgba(255,248,220,.9);
+    }
+
+    .lang-card{
+      background: #003300;
+      border: 1px solid rgba(255,248,220,.15);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+      overflow: hidden;
+      height: 100%;
+      position: relative;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      transform: translateZ(0);
+    }
+    .lang-card::before{
+      content:"";
+      position:absolute;
+      inset:-80px;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%),
+        rgba(255,248,220,.18), transparent 45%);
+      opacity:0;
+      transition: opacity .18s ease;
+      pointer-events:none;
+    }
+    .lang-card:hover::before{ opacity: 1; }
+    .lang-card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0,0,0,.26);
+      border-color: rgba(255,248,220,.28);
+    }
+    .lang-img{
+      width:100%;
+      height: 220px;
+      object-fit: cover;
+      display:block;
+      filter: saturate(1.03) contrast(1.03);
+    }
+    .badge-soft{
+      display:inline-flex; align-items:center; gap:.4rem;
+      padding:.25rem .6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,248,220,.22);
+      background: rgba(255,248,220,.08);
+      color: rgba(255,248,220,.90);
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+    .reveal{ opacity:0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.is-visible{ opacity:1; transform: translateY(0); }
+  </style>
+</head>
+
+<body class="corps">
+
+  <header class="py-3">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between gap-3">
+        <h4 class="titre m-0"><em>مرحبًا Bienvenue !</em></h4>
+        <a href="arabzrootz1.html" class="text-decoration-none">
+          <img src="images/arabzrootz.png" alt="Logo Arabz Rootz" class="logo-img" />
+        </a>
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark mt-3">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="arabzrootz1.html">Arabz Rootz</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="arabzrootz1.html">Accueil</a></li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="lemondearabe.html">Le monde arabe</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="lesdialectesarabes.html">Les dialectes arabes</a></li>
+            <li class="nav-item"><a class="nav-link" href="lesdialectesperipheriques.html">Dialectes périphériques</a></li>
+            <li class="nav-item"><a class="nav-link" href="lalanguearabestandard.html">La langue arabe standard</a></li>
+            <li class="nav-item"><a class="nav-link" href="leslanguessemitiques.html">Les langues sémitiques</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+
+    <section class="hero mb-4">
+      <div class="hero-bg" aria-hidden="true"></div>
+
+      <div class="d-flex flex-wrap gap-2 mb-3">
+  <a class="pill pill-link" href="#limites">🌍 Géographie</a>
+  <a class="pill pill-link" href="#langue">🗣️ Langue</a>
+  <a class="pill pill-link" href="#ligue">🏛️ Institutions</a>
+</div>
+
+        <div class="glass p-3 p-md-4">
+          <h1 class="header-2 mb-1">Le monde arabe</h1>
+          <h2 class="header-2 h4 mb-3">العالم العربي</h2>
+
+          <p class="card-text-2 mb-3">
+            Entre langue, histoire, identités et institutions, “le monde arabe” ne se réduit pas à une simple carte.
+            Ici, tu as une vue claire et structurée : définitions, limites, et rôle de la Ligue arabe.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-light" href="#limites">Comprendre les limites</a>
+            <a class="btn btn-outline-light" href="#ligue">Découvrir la Ligue arabe</a>
+            <a class="btn btn-outline-light" href="#langue">La langue arabe</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-4">
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <div class="modern-card p-4 h-100">
+            <div class="small-muted mb-2">Idée clef</div>
+            <h3 class="h5 header-2 mb-2">Arabité : une définition discutée</h3>
+            <p class="card-text-2 mb-0">
+              “Arabe” peut renvoyer à la langue, à la culture ou à l’appartenance politique. Les critères varient.
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="modern-card p-4 h-100">
+            <div class="small-muted mb-2">À retenir</div>
+            <h3 class="h5 header-2 mb-2">Pays arabes vs Ligue arabe</h3>
+            <p class="card-text-2 mb-0">
+              L’usage courant ne recouvre pas toujours la liste des États membres de la Ligue arabe.
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="modern-card p-4 h-100">
+            <div class="small-muted mb-2">Focus</div>
+            <h3 class="h5 header-2 mb-2">Panarabisme</h3>
+            <p class="card-text-2 mb-0">
+              Une idéologie d’unité politique et culturelle entre Arabes, très importante pour comprendre la Ligue.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="limites" class="mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-6">
+          <h2 class="header-2 h3 mb-1">Quelles sont les limites du monde arabe ?</h2>
+          <h3 class="header-2 h5 mb-3">ما هي حدود العالم العربي</h3>
+
+          <div class="modern-card p-4">
+            <p class="card-text-2 mb-0">
+              Beaucoup de débats subsistent autour de l'ethnonyme "Arabe", qu'est-ce qu'un arabe ? Comment délimiter l'arabité ?
+              Où commence t-elle et où s'arrête -t-elle ? Les méandres de l'arabité font que beaucoup de personnes n'arrivent pas
+              à s'accorder sur une seule et même définition. Pour beaucoup, la dénomination de "pays arabe" ne concerne que le Maroc,
+              l'Algérie, la Tunisie, la Libye, l'Égypte, la Palestine, le Liban, la Syrie, la Jordanie, l'Irak, le Koweit,
+              l'Arabie Saoudite, le Qatar, Bahrein, les Émirats Arabes Unis, le Yémen et Oman. Pourtant, d'autres pays font partie
+              de la ligue arabe.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <img src="images/carte-amazighs-arabes.jpeg" class="img-fluid img-soft" alt="Carte du monde arabe">
+        </div>
+      </div>
+    </section>
+
+    <section id="ligue" class="mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-6 order-lg-2">
+          <h2 class="header-2 h3 mb-1">La Ligue arabe</h2>
+          <h3 class="header-2 h5 mb-3">جامعة الدول العربية</h3>
+
+          <div class="modern-card p-4">
+            <p class="card-text-2 mb-0">
+              Fondée sur l'idéologie du panarabisme qui s'appuie sur le principe d'unicité entre les Arabes,
+              la Ligue arabe est composée de 24 pays dont la langue officielle est l'arabe litéral.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 order-lg-1 text-center">
+          <img src="images/Flag_of_the_Arab_League.png" class="img-fluid img-soft" alt="Drapeau de la Ligue arabe" style="max-height:420px;">
+        </div>
+      </div>
+    </section>
+
+    <section class="modern-card p-4 p-md-5">
+      <h2 class="header-2 h4 mb-3">Petit fil conducteur</h2>
+      <div class="timeline">
+        <div class="t-item">
+          <p class="card-text-2 mb-0"><strong>1) Définir “Arabe”</strong> selon langue, culture, histoire, politique.</p>
+        </div>
+        <div class="t-item">
+          <p class="card-text-2 mb-0"><strong>2) Cartographier</strong> sans réduire la question à une liste figée et sans ignorer les ethnies non Arabes.</p>
+        </div>
+        <div class="t-item">
+          <p class="card-text-2 mb-0"><strong>3) Définir la langue arabe</strong> en prenant en considération ses dialectes dont la limite est fixée par des frontières linguistiques (isoglosses) et non politiques.</p>
+        </div>
+        <div class="t-item">
+          <p class="card-text-2 mb-0"><strong>4) Comprendre la Ligue Arabe</strong> comme institution et projet panarabe.</p>
+           <div class="t-item">
+          <p class="card-text-2 mb-0"><strong>5) Comprendre le panarabisme</strong> comme idéologie politique.</p>
+        </div>
+        <div class="t-item">
+          <p class="card-text-2 mb-0"><strong>6) Comprendre l'echec du panarabisme</strong> et pourquoi c'est une idéologie difficilement applicable dans le monde arabe.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="langue" class="mb-4 reveal">
+      <div class="glass p-3 p-md-4">
+        <h2 class="header-2 mb-1">La langue arabe</h2>
+        <h3 class="header-2 h5 mb-0">اللغة العربية</h3>
+        <p class="card-text-2 mt-3 mb-0">
+          Quatre moments-clés: pré-islamique, classique, moderne, standard (الفصحى). Même langue, contextes, fonctions et normes différentes.
+        </p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="row g-3">
+
+        <div class="col-12 col-md-6 col-lg-6">
+          <article class="lang-card js-spotlight">
+            <img class="lang-img" src="images/languearabepreislamique.png" alt="Arabe pré-islamique">
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <h3 class="header-2 h5 mb-1">Arabe pré-islamique</h3>
+                  <div class="small text-light opacity-75">اللغة العربية قبل الاسلام</div>
+                </div>
+                <span class="badge-soft">⏳ Ancien</span>
+              </div>
+              <p class="card-text-2 mb-0">
+                La langue arabe pré-islamique est une langue archaïque qui était parlée avant l’avènement de l’Islam.
+                Il s’agissait d’une forme de koinè par lequel les arabes élaboraient et récitaient des poésies.
+                Nous retrouvons cette forme de l’arabe dans le patrimoine arabe pré-islamique, notamment dans la poésie
+                telles que les muaallaqat (les suspendues) pour ne citer qu’un exemple. C’est également une forme de l’arabe
+                assez proche de l’arabe coranique.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-6">
+          <article class="lang-card js-spotlight">
+            <img class="lang-img" src="images/languearabeclassique.png" alt="La langue arabe classique">
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <h3 class="header-2 h5 mb-1">La langue arabe classique</h3>
+                  <div class="small text-light opacity-75">اللغة العربية الكلاسكية</div>
+                </div>
+                <span class="badge-soft">🏛️ Normée</span>
+              </div>
+              <p class="card-text-2 mb-0">
+                L'arabe classique désigne une forme linguistique dont la grammaire a été établie entre le VIII ème et X ème siècle.
+                Il s'agit également de la langue administrative des anciens empires musulmans. L'arabe classique, aussi dit "arabe médiéval"
+                ou "arabe coranique" n'est plus qu'une langue archaïque, avec ses œuvres classiques et son livre sacré.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-6">
+          <article class="lang-card js-spotlight">
+            <img class="lang-img" src="images/languearabemoderne.jpg" alt="La langue arabe moderne">
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <h3 class="header-2 h5 mb-1">La langue arabe moderne</h3>
+                  <div class="small text-light opacity-75">اللغة العربية الحديثة</div>
+                </div>
+                <span class="badge-soft">🗞️ Modernité</span>
+              </div>
+              <p class="card-text-2 mb-0">
+                L'arabe moderne, aussi dit "arabe moderne standard" désigne en français la langue moderne. En d'autres termes,
+                la langue arabe simplifiée et occidentalisée au niveau de la syntaxe. Il est important de recontextualiser en rappelant
+                la politique de réforme linguistique qui a été menée au temps de la Nahda. C'est à cette époque que la langue arabe s'est vue
+                adopter une syntaxe occidentale. C'est également à cette époque que de nombreux nouveaux mots ont été introduits dans la langue
+                afin de rattraper l'Occident dans les domaines scientifiques et littéraires. Il a alors fallu simplifier la langue et inventer
+                des milliers de nouveaux mots afin de rattraper l'énorme retard qu'avat la langue arabe par rapport à l'Occident et ses sciences.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-6">
+          <article class="lang-card js-spotlight">
+            <img class="lang-img" src="images/languearabestandard.jpg" alt="La langue arabe standard">
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <h3 class="header-2 h5 mb-1">La langue arabe standard</h3>
+                  <div class="small text-light opacity-75">اللغة العربية الفصحى</div>
+                </div>
+                <span class="badge-soft">✨ الفصحى</span>
+              </div>
+              <p class="card-text-2 mb-0">
+                La langue arabe standard peut à la fois désigner la langue arabe moderne, l'arabe littéraire ou encore l'arabe littéral.
+                Ces appellations commutent et ne désignent pas des langues différentes mais bien une forme précise de la langue arabe.
+                Par exemple, la dénomination "arabe littéral" est une appellation académique tandis que la langue arabe dite "littéraire"
+                peut désigner à la fois l'arabe classique et l'arabe moderne en fonction des contextes d'emploi. l'adjectif "littéraire"
+                ici ne sert qu'à désigner une langue qui répond aux exigences esthétiques de la littérature. Cette dénomination permet aussi
+                de mettre en valeur le caractère soutenu et élitiste de cette langue, qui s'emploie dans les situations les plus formelles.
+                Pour parler de la langue arabe dans son état linguistique actuel, telle qu'enseignée dans les instituts, universités et écoles,
+                on ne parlera pas d'arabe classique mais bien d'arabe moderne, standard, littéral ou littéraire. En arabe on appelle la langue
+                arabe "اللغة العربية الفصحى" [al-lugha al-arabia al-fusha] qui signifie littéralement "la langue arabe clare", "juste", "correcte".
+                Une langue dite "فصحى" [fusha] est une langue standardisée et scientifique, dotée d'une littérature ainsi que d'institutions chargées
+                de la réguler.
+              </p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer py-4">
+    Abonne-toi à Arabz Rootz <a href="https://www.instagram.com/arabzrootz">sur Instagram</a>
+    <p class="mb-0">&copy; 2024 Arabz Rootz. Tous droits réservés.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function(){
+
+      const revealEls = Array.from(document.querySelectorAll(".reveal"));
+      if (revealEls.length){
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("is-visible"); });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => io.observe(el));
+      }
+
+      document.querySelectorAll(".js-spotlight").forEach(card => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 100;
+          const y = ((e.clientY - r.top) / r.height) * 100;
+          card.style.setProperty("--mx", x + "%");
+          card.style.setProperty("--my", y + "%");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="lesdialectesarabes.xsl"?>
+<dialectes>
+  <dialecte>
+    <titre>Les dialectes du Maghreb</titre>
+    <image>images/grandmaghreb.webp</image>
+    <description>Mauritanie, Maroc, Algérie, Tunisie, Libye</description>
+  </dialecte>
+  <dialecte>
+    <titre>Les dialectes d'Égypte</titre>
+    <image>images/carte-egypte.webp</image>
+    <description>Basse-Égypte, Haute-Égypte (Said), Sinai</description>
+  </dialecte>
+  <dialecte>
+    <titre>Les dialectes du Machrek</titre>
+    <image>images/mashriq.png</image>
+    <description>Levant, Irak, Koweit</description>
+  </dialecte>
+  <dialecte>
+    <titre>Les dialectes du Golfe</titre>
+    <image>images/golfe.png</image>
+    <description>Arabie Saoudite, Qatar, Bahrein, Émirats Arabes Unis, Oman</description>
+  </dialecte>
+  <dialecte>
+    <titre>Les dialectes sudarabiques</titre>
+    <image>images/arabiedusud.jpeg</image>
+    <description>Sud de l'Arabie Saoudite, Yémen, Oman</description>
+  </dialecte>
+</dialectes>
